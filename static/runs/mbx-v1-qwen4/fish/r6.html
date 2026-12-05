@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Underwater Scene</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #04304f;
+  }
+  svg {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+</style>
+</head>
+<body>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fd4f0"/>
+      <stop offset="45%" stop-color="#2e8fc4"/>
+      <stop offset="100%" stop-color="#083a63"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0c185"/>
+      <stop offset="100%" stop-color="#9c7b45"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="waterRect" x="0" y="0" width="100%" height="100%" fill="url(#water)"/>
+
+  <!-- Seafloor -->
+  <g id="seafloor">
+    <path id="sandPath" fill="url(#sand)" d=""/>
+    <ellipse id="rock1" fill="#7a6035" opacity="0.7"/>
+    <ellipse id="rock2" fill="#6b5330" opacity="0.6"/>
+    <ellipse id="rock3" fill="#8a6d3d" opacity="0.7"/>
+  </g>
+
+  <!-- Seaweed -->
+  <g id="weeds"></g>
+
+  <!-- Bubbles -->
+  <g id="bubbles"></g>
+
+  <!-- Fish 1: large, round orange fish -->
+  <g id="fish1">
+    <polygon id="f1tail" points="0,0 -46,-26 -46,26" fill="#d9541e"/>
+    <polygon id="f1dorsal" points="-18,-28 8,-30 -4,-52" fill="#d9541e"/>
+    <polygon id="f1pelvic" points="-6,30 12,30 4,46" fill="#d9541e"/>
+    <ellipse id="f1body" cx="0" cy="0" rx="42" ry="32" fill="#f28c28"/>
+    <path id="f1stripe" d="M -10,-30 Q -20,0 -10,30" stroke="#c9661a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <polygon id="f1sidefin" points="6,2 26,10 8,18" fill="#e06a12"/>
+    <circle id="f1eye" cx="24" cy="-9" r="7" fill="#ffffff"/>
+    <circle id="f1pupil" cx="26" cy="-9" r="3.2" fill="#1a1a1a"/>
+    <path id="f1mouth" d="M 40,8 Q 34,14 28,12" stroke="#7a3a08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fish 2: small, long slender blue/silver fish -->
+  <g id="fish2">
+    <polygon id="f2tail" points="0,0 -26,-12 -26,12" fill="#1d6fa8"/>
+    <polygon id="f2dorsal" points="-8,-10 8,-11 0,-24" fill="#1d6fa8"/>
+    <ellipse id="f2body" cx="0" cy="0" rx="26" ry="10" fill="#5ec8e5"/>
+    <path id="f2stripe" d="M -18,0 Q 0,-3 18,0" stroke="#2f9dbf" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <polygon id="f2sidefin" points="0,4 12,14 -2,10" fill="#3fa8c9"/>
+    <circle id="f2eye" cx="15" cy="-3" r="4" fill="#ffffff"/>
+    <circle id="f2pupil" cx="16.2" cy="-3" r="1.9" fill="#10222e"/>
+    <path id="f2mouth" d="M 24,2 Q 20,5 17,4" stroke="#155e80" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+
+<script>
+(function () {
+  "use strict";
+
+  var svg = document.getElementById("scene");
+  var NS = "http://www.w3.org/2000/svg";
+
+  var W = window.innerWidth;
+  var H = window.innerHeight;
+
+  // --- Seafloor ---
+  var sandPath = document.getElementById("sandPath");
+  var rocks = [
+    { el: document.getElementById("rock1"), rx: 70, ry: 22, ox: 0.15, oy: 6 },
+    { el: document.getElementById("rock2"), rx: 110, ry: 30, ox: 0.55, oy: 10 },
+    { el: document.getElementById("rock3"), rx: 55, ry: 16, ox: 0.85, oy: 4 }
+  ];
+
+  function layoutStatic() {
+    var floorY = H * 0.88;
+    var d = "M 0 " + H + " L 0 " + (floorY + 8);
+    var steps = 8;
+    for (var i = 0; i <= steps; i++) {
+      var x = (W / steps) * i;
+      var y = floorY + Math.sin(i * 1.7) * 7;
+      d += " L " + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    d += " L " + W + " " + H + " Z";
+    sandPath.setAttribute("d", d);
+
+    for (var r = 0; r < rocks.length; r++) {
+      var rk = rocks[r];
+      rk.el.setAttribute("cx", W * rk.ox);
+      rk.el.setAttribute("cy", H - rk.oy);
+      rk.el.setAttribute("rx", rk.rx);
+      rk.el.setAttribute("ry", rk.ry);
+    }
+
+    // Seaweed positions
+    var weedAnchors = [W * 0.1, W * 0.32, W * 0.68, W * 0.93];
+    for (var w = 0; w < weedEls.length; w++) {
+      weedEls[w].setAttribute("transform", "translate(" + weedAnchors[w % weedAnchors.length] + "," + (H - 10) + ")");
+    }
+  }
+
+  // --- Seaweed: wavy paths ---
+  var weedGroup = document.getElementById("weeds");
+  var weedEls = [];
+  var weedParams = [
+    { h: 130, amp: 14, color: "#2e8b3d", phase: 0,   speed: 1.1, sw: 7 },
+    { h: 100, amp: 11, color: "#3aa84e", phase: 1.5, speed: 1.4, sw: 6 },
+    { h: 150, amp: 16, color: "#256f33", phase: 3.0, speed: 0.9, sw: 8 },
+    { h: 90,  amp: 10, color: "#46b85a", phase: 4.5, speed: 1.7, sw: 5 }
+  ];
+
+  for (var i = 0; i < weedParams.length; i++) {
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", weedParams[i].color);
+    p.setAttribute("stroke-width", weedParams[i].sw);
+    p.setAttribute("stroke-linecap", "round");
+    weedGroup.appendChild(p);
+    weedEls.push(p);
+  }
+
+  function updateWeeds(t) {
+    for (var i = 0; i < weedEls.length; i++) {
+      var wp = weedParams[i];
+      var segs = 4;
+      var d = "M 0 0";
+      for (var s = 1; s <= segs; s++) {
+        var y = -(wp.h / segs) * s;
+        var x = Math.sin(t * wp.speed + wp.phase + s * 0.9) * wp.amp * (s / segs);
+        d += " Q " + (x * 1.4).toFixed(1) + " " + (y + wp.h / segs * 0.5).toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1);
+      }
+      weedEls[i].setAttribute("d", d);
+    }
+  }
+
+  // --- Bubbles ---
+  var bubbleGroup = document.getElementById("bubbles");
+  var bubbles = [];
+  var BUBBLE_COUNT = 8;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function makeBubbleEl() {
+    var g = document.createElementNS(NS, "g");
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("fill", "rgba(210,240,255,0.35)");
+    c.setAttribute("stroke", "rgba(240,250,255,0.8)");
+    c.setAttribute("stroke-width", "1.2");
+    var h = document.createElementNS(NS, "circle");
+    h.setAttribute("fill", "rgba(255,255,255,0.85)");
+    g.appendChild(c);
+    g.appendChild(h);
+    return { g: g, c: c, h: h };
+  }
+
+  function resetBubble(b, initial) {
+    b.x = rand(20, W - 20);
+    b.y = initial ? rand(H * 0.2, H - 30) : H - rand(5, 40);
+    b.r = rand(3, 11);
+    // smaller bubbles rise faster
+    b.speed = 90 - b.r * 6 + rand(0, 20);
+    b.wobAmp = rand(4, 14);
+    b.wobFreq = rand(0.8, 2.2);
+    b.phase = rand(0, Math.PI * 2);
+    b.c.setAttribute("r", b.r);
+    b.c.setAttribute("stroke-width", Math.max(0.8, b.r * 0.12));
+    b.h.setAttribute("r", b.r * 0.28);
+  }
+
+  for (var b = 0; b < BUBBLE_COUNT; b++) {
+    var el = makeBubbleEl();
+    bubbleGroup.appendChild(el.g);
+    var bubble = el;
+    resetBubble(bubble, true);
+    bubbles.push(bubble);
+  }
+
+  function updateBubbles(dt, t) {
+    for (var i = 0; i < bubbles.length; i++) {
+      var b = bubbles[i];
+      b.y -= b.speed * dt;
+      if (b.y < -b.r * 2) resetBubble(b, false);
+      var x = b.x + Math.sin(t * b.wobFreq + b.phase) * b.wobAmp;
+      b.g.setAttribute("transform", "translate(" + x.toFixed(1) + "," + b.y.toFixed(1) + ")");
+      b.h.setAttribute("cx", -b.r * 0.3);
+      b.h.setAttribute("cy", -b.r * 0.3);
+    }
+  }
+
+  // --- Fish ---
+  var fish1 = {
+    el: document.getElementById("fish1"),
+    x: W * 0.3,
+    y: H * 0.35,
+    speed: 55,          // px/s, slower big fish
+    dir: 1,
+    scale: 1.0,
+    bobAmp: 10, bobFreq: 0.6, phase: 0
+  };
+  var fish2 = {
+    el: document.getElementById("fish2"),
+    x: W * 0.7,
+    y: H * 0.62,
+    speed: 150,         // faster small fish
+    dir: -1,
+    scale: 0.55,
+    bobAmp: 16, bobFreq: 1.1, phase: 2.5
+  };
+
+  function updateFish(f, dt, t) {
+    f.x += f.speed * f.dir * dt;
+    var margin = 90 * f.scale;
+    if (f.dir > 0 && f.x > W + margin) f.x = -margin;
+    if (f.dir < 0 && f.x < -margin) f.x = W + margin;
+    var y = f.y + Math.sin(t * f.bobFreq + f.phase) * f.bobAmp;
+    var facing = f.dir > 0 ? 1 : -1;
+    f.el.setAttribute("transform",
+      "translate(" + f.x.toFixed(1) + "," + y.toFixed(1) + ") scale(" +
+      (facing * f.scale).toFixed(3) + "," + f.scale + ")");
+  }
+
+  // --- Main loop ---
+  var last = null;
+
+  function frame(now) {
+    if (last === null) last = now;
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    var t = now / 1000;
+
+    updateWeeds(t);
+    updateBubbles(dt, t);
+    updateFish(fish1, dt, t);
+    updateFish(fish2, dt, t);
+
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("resize", function () {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    fish1.y = H * 0.35;
+    fish2.y = H * 0.62;
+    layoutStatic();
+  });
+
+  layoutStatic();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

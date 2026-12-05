@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Underwater Scene</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#063b66}
+  svg{display:block;width:100vw;height:100vh}
+  .weed{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+  .weed2{animation-duration:6.5s;animation-delay:-2s}
+  .weed3{animation-duration:4.2s;animation-delay:-1s}
+  @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd4f5"/>
+      <stop offset="0.45" stop-color="#2a8cc9"/>
+      <stop offset="1" stop-color="#083a68"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8d29a"/>
+      <stop offset="1" stop-color="#b9975b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="600" fill="url(#water)"/>
+
+  <!-- seafloor -->
+  <path d="M0 540 Q 120 522 260 536 T 520 532 T 780 538 T 1000 530 L1000 600 L0 600 Z" fill="url(#sand)"/>
+  <ellipse cx="180" cy="560" rx="34" ry="10" fill="#a5854e" opacity="0.6"/>
+  <ellipse cx="640" cy="572" rx="48" ry="12" fill="#a5854e" opacity="0.5"/>
+  <ellipse cx="880" cy="556" rx="26" ry="8" fill="#94763f" opacity="0.6"/>
+
+  <!-- seaweed -->
+  <g fill="none" stroke-linecap="round">
+    <path class="weed"  d="M150 545 C 128 490 172 455 150 400 C 132 355 168 330 152 295" stroke="#2e8b46" stroke-width="11"/>
+    <path class="weed weed2" d="M760 545 C 782 495 742 460 764 410 C 782 370 750 340 762 310" stroke="#3aa356" stroke-width="10"/>
+    <path class="weed weed3" d="M330 550 C 318 510 344 485 330 448 C 320 420 340 400 332 378" stroke="#256e3a" stroke-width="9"/>
+  </g>
+
+  <!-- bubbles injected here -->
+  <g id="bubbles"></g>
+
+  <!-- Fish B: small, slender, teal (built facing left, travels right-to-left) -->
+  <g id="fishB">
+    <g transform="scale(-1,1)">
+      <polygon points="-26,0 -52,-14 -52,14" fill="#1aa396"/>
+      <polygon points="-8,-9 8,-22 18,-8" fill="#12857c"/>
+      <ellipse cx="0" cy="0" rx="30" ry="11" fill="#2fd4c2"/>
+      <path d="M-14 -10 Q -6 0 -14 10" stroke="#1aa396" stroke-width="3" fill="none"/>
+      <polygon points="-2,8 8,16 12,6" fill="#12857c"/>
+      <circle cx="-19" cy="-3" r="4.5" fill="#ffffff"/>
+      <circle cx="-20" cy="-3" r="2.2" fill="#0b2233"/>
+      <path d="M-29 3 q -4 2 0 4" stroke="#0b4a44" stroke-width="1.8" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Fish A: large, round, orange (built facing right, travels left-to-right) -->
+  <g id="fishA">
+    <polygon points="-42,0 -85,-28 -85,28" fill="#d96a1f"/>
+    <polygon points="-22,-26 8,-56 28,-26" fill="#c85a12"/>
+    <ellipse cx="0" cy="0" rx="56" ry="34" fill="#ff9138"/>
+    <path d="M-24 -30 Q -12 0 -24 30" stroke="#d96a1f" stroke-width="4" fill="none"/>
+    <path d="M2 -12 Q 14 0 2 12" stroke="#d96a1f" stroke-width="3" fill="none"/>
+    <polygon points="-6,16 10,34 20,14" fill="#c85a12"/>
+    <circle cx="-34" cy="-8" r="8" fill="#ffffff"/>
+    <circle cx="-36" cy="-8" r="4" fill="#20232b"/>
+    <path d="M-54 8 q -8 5 0 10" stroke="#8a3d08" stroke-width="2.5" fill="none"/>
+  </g>
+</svg>
+
+<script>
+(function(){
+  var svg=document.getElementById('scene');
+  var fishA=document.getElementById('fishA');
+  var fishB=document.getElementById('fishB');
+  var bubLayer=document.getElementById('bubbles');
+  var NS='http://www.w3.org/2000/svg';
+  var W=1000,H=600,FLOOR=545;
+
+  // ---- Bubbles ----
+  var bubbles=[];
+  function rand(a,b){return a+Math.random()*(b-a);}
+  function spawn(b,initial){
+    b.r=rand(3,10);
+    b.x=rand(60,940);
+    b.y=initial?rand(0,FLOOR):FLOOR+rand(0,40);
+    b.speed=40+(10-b.r)*7;      // smaller bubbles rise faster
+    b.wob=rand(0,6.28);
+    b.wobAmp=rand(4,12);
+    b.el.setAttribute('r',b.r);
+    b.ring.setAttribute('r',Math.max(1,b.r*0.55));
+  }
+  for(var i=0;i<8;i++){
+    var g=document.createElementNS(NS,'g');
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('fill','rgba(210,240,255,0.45)');
+    c.setAttribute('stroke','rgba(240,252,255,0.85)');
+    c.setAttribute('stroke-width','1');
+    var hl=document.createElementNS(NS,'circle');
+    hl.setAttribute('fill','rgba(255,255,255,0.8)');
+    g.appendChild(c);g.appendChild(hl);bubLayer.appendChild(g);
+    var b={el:c,ring:hl};
+    spawn(b,true);
+    bubbles.push(b);
+  }
+
+  // ---- Fish state ----
+  var aX=rand(0,W), aY=200, aDir=1,  aSpeed=55;   // big slow fish, left->right
+  var bX=W+80,  bY=380, bDir=-1,bSpeed=140;       // small fast fish, right->left
+
+  function setFish(el,x,y,dirY){
+    el.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')'+(dirY?' scale(1,'+dirY+')':''));
+  }
+
+  var last=performance.now(),t=0;
+  function frame(now){
+    var dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;
+
+    // fish A
+    aX+=aSpeed*dt;
+    if(aX>W+110)aX=-110;
+    var ay=aY+Math.sin(t*1.4)*14;
+    setFish(fishA,aX,ay,1+Math.cos(t*1.4)*0.04); // slight body flex
+
+    // fish B (slight vertical bob too)
+    bX+=bSpeed*bDir*dt;
+    if(bX<-80)bX=W+80;
+    var by=bY+Math.sin(t*2.3+2)*10;
+    setFish(fishB,bX,by,1);
+
+    // bubbles
+    for(var i=0;i<bubbles.length;i++){
+      var b=bubbles[i];
+      b.y-=b.speed*dt;
+      if(b.y<-15)spawn(b,false);
+      var wx=b.x+Math.sin(t*1.8+b.wob)*b.wobAmp;
+      b.el.setAttribute('cx',wx);b.el.setAttribute('cy',b.y);
+      b.ring.setAttribute('cx',wx-b.r*0.3);b.ring.setAttribute('cy',b.y-b.r*0.35);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

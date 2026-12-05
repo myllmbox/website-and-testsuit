@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasture Scene</title>
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#8ec9ee}
+svg{display:block;width:100vw;height:100vh}
+@keyframes drift{from{transform:translateX(-280px)}to{transform:translateX(1280px)}}
+.cloud1{animation:drift 48s linear infinite;animation-delay:-12s}
+.cloud2{animation:drift 62s linear infinite;animation-delay:-35s}
+.cloud3{animation:drift 55s linear infinite;animation-delay:-50s}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.a1{animation:hop .7s ease-in-out infinite;animation-delay:-.1s}
+.a2{animation:hop .8s ease-in-out infinite;animation-delay:-.45s}
+.a3{animation:hop .75s ease-in-out infinite;animation-delay:-.3s}
+.a4{animation:hop .85s ease-in-out infinite;animation-delay:-.6s}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Animated pasture with bouncing animals">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#7ec3ef"/><stop offset="1" stop-color="#eaf7ff"/>
+</linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#8cc86b"/><stop offset="1" stop-color="#57993e"/>
+</linearGradient>
+</defs>
+
+<rect x="0" y="0" width="1000" height="392" fill="url(#sky)"/>
+<rect x="0" y="390" width="1000" height="210" fill="url(#grass)"/>
+<line x1="0" y1="390" x2="1000" y2="390" stroke="#4d8a36" stroke-width="2"/>
+
+<!-- SUN -->
+<g>
+<circle cx="870" cy="95" r="58" fill="#fff3a0" opacity="0.55"/>
+<circle cx="870" cy="95" r="46" fill="#ffec7a" opacity="0.6"/>
+<circle cx="870" cy="95" r="34" fill="#ffd83b" stroke="#f5c118" stroke-width="2"/>
+<g stroke="#ffd83b" stroke-width="6" stroke-linecap="round">
+<line x1="870" y1="35" x2="870" y2="18"/>
+<line x1="870" y1="155" x2="870" y2="172"/>
+<line x1="810" y1="95" x2="793" y2="95"/>
+<line x1="930" y1="95" x2="947" y2="95"/>
+<line x1="828" y1="53" x2="816" y2="41"/>
+<line x1="912" y1="53" x2="924" y2="41"/>
+<line x1="828" y1="137" x2="816" y2="149"/>
+<line x1="912" y1="137" x2="924" y2="149"/>
+</g>
+</g>
+
+<!-- CLOUDS -->
+<g class="cloud1" opacity="0.95">
+<ellipse cx="0" cy="70" rx="42" ry="20" fill="#ffffff"/>
+<ellipse cx="34" cy="78" rx="34" ry="16" fill="#ffffff"/>
+<ellipse cx="-30" cy="80" rx="30" ry="15" fill="#f7fbff"/>
+<ellipse cx="4" cy="58" rx="26" ry="15" fill="#ffffff"/>
+</g>
+<g class="cloud2" opacity="0.9">
+<ellipse cx="0" cy="140" rx="50" ry="22" fill="#ffffff"/>
+<ellipse cx="44" cy="150" rx="36" ry="17" fill="#ffffff"/>
+<ellipse cx="-40" cy="150" rx="32" ry="16" fill="#f7fbff"/>
+<ellipse cx="6" cy="126" rx="28" ry="16" fill="#ffffff"/>
+</g>
+<g class="cloud3" opacity="0.92">
+<ellipse cx="0" cy="215" rx="38" ry="17" fill="#ffffff"/>
+<ellipse cx="30" cy="222" rx="28" ry="13" fill="#ffffff"/>
+<ellipse cx="-26" cy="223" rx="25" ry="12" fill="#f7fbff"/>
+</g>
+
+<!-- TREES -->
+<g>
+<rect x="112" y="330" width="18" height="100" rx="4" fill="#7a5230"/>
+<circle cx="95" cy="315" r="34" fill="#3f8f3f"/>
+<circle cx="150" cy="315" r="34" fill="#3f8f3f"/>
+<circle cx="121" cy="288" r="38" fill="#4ca24c"/>
+<circle cx="121" cy="322" r="30" fill="#45964a"/>
+</g>
+<g>
+<rect x="896" y="345" width="16" height="88" rx="4" fill="#6e4a2b"/>
+<circle cx="880" cy="330" r="30" fill="#3f8f3f"/>
+<circle cx="926" cy="330" r="30" fill="#3f8f3f"/>
+<circle cx="904" cy="305" r="34" fill="#4ca24c"/>
+<circle cx="904" cy="336" r="26" fill="#45964a"/>
+</g>
+
+<!-- SHADOWS (static, under bouncing animals) -->
+<ellipse cx="140" cy="541" rx="52" ry="8" fill="#3e7a2e" opacity="0.45"/>
+<ellipse cx="330" cy="541" rx="45" ry="8" fill="#3e7a2e" opacity="0.45"/>
+<ellipse cx="545" cy="541" rx="70" ry="9" fill="#3e7a2e" opacity="0.45"/>
+<ellipse cx="785" cy="541" rx="72" ry="9" fill="#3e7a2e" opacity="0.45"/>
+
+<!-- SHEEP -->
+<g transform="translate(140,506) scale(0.9)">
+<g class="a1">
+<rect x="-32" y="10" width="6" height="27" rx="2" fill="#333"/>
+<rect x="-16" y="12" width="6" height="25" rx="2" fill="#2a2a2a"/>
+<rect x="8" y="12" width="6" height="25" rx="2" fill="#2a2a2a"/>
+<rect x="24" y="10" width="6" height="27" rx="2" fill="#333"/>
+<circle cx="-22" cy="-8" r="16" fill="#fbfbf6"/>
+<circle cx="-2" cy="-16" r="17" fill="#ffffff"/>
+<circle cx="18" cy="-10" r="16" fill="#fbfbf6"/>
+<circle cx="26" cy="2" r="13" fill="#f4f4ee"/>
+<circle cx="-18" cy="4" r="13" fill="#f4f4ee"/>
+<circle cx="2" cy="0" r="15" fill="#ffffff"/>
+<ellipse cx="-38" cy="-12" rx="10" ry="13" fill="#4a4a4a"/>
+<ellipse cx="-48" cy="-24" rx="7" ry="4" fill="#3a3a3a" transform="rotate(-30 -48 -24)"/>
+<ellipse cx="-29" cy="-25" rx="7" ry="4" fill="#3a3a3a" transform="rotate(25 -29 -25)"/>
+<circle cx="-42" cy="-15" r="2.4" fill="#fff"/>
+<circle cx="-42" cy="-15" r="1.2" fill="#111"/>
+<circle cx="-34" cy="-15" r="2.4" fill="#fff"/>
+<circle cx="-34" cy="-15" r="1.2" fill="#111"/>
+<ellipse cx="-40" cy="-6" rx="4" ry="2.5" fill="#333"/>
+</g>
+</g>
+
+<!-- PIG -->
+<g transform="translate(330,508) scale(0.85)">
+<g class="a2">
+<rect x="-26" y="12" width="8" height="23" rx="3" fill="#e890a8"/>
+<rect x="-12" y="14" width="8" height="21" rx="3" fill="#d97f97"/>
+<rect x="8" y="14" width="8" height="21" rx="3" fill="#d97f97"/>
+<rect x="22" y="12" width="8" height="23" rx="3" fill="#e890a8"/>
+<ellipse cx="0" cy="-4" rx="34" ry="23" fill="#f2a2b6"/>
+<path d="M 32 -12 q 10 -4 8 -14 q -2 -8 -10 -6 q -6 2 -3 8" fill="none" stroke="#d97f97" stroke-width="4" stroke-linecap="round"/>
+<circle cx="-38" cy="-16" r="17" fill="#f2a2b6"/>
+<polygon points="-52,-28 -44,-38 -40,-26" fill="#e890a8"/>
+<polygon points="-34,-30 -28,-40 -24,-28" fill="#e890a8"/>
+<ellipse cx="-50" cy="-12" rx="9" ry="7" fill="#e87f9d"/>
+<circle cx="-53" cy="-13" r="1.6" fill="#b0506d"/>
+<circle cx="-48" cy="-12" r="1.6" fill="#b0506d"/>
+<circle cx="-42" cy="-22" r="2.4" fill="#fff"/>
+<circle cx="-42" cy="-22" r="1.2" fill="#111"/>
+<circle cx="-33" cy="-22" r="2.4" fill="#fff"/>
+<circle cx="-33" cy="-22" r="1.2" fill="#111"/>
+</g>
+</g>
+
+<!-- COW -->
+<g transform="translate(545,483)">
+<g class="a3">
+<rect x="-44" y="20" width="10" height="36" rx="3" fill="#efe9dc"/>
+<rect x="-20" y="22" width="10" height="34" rx="3" fill="#e2dbc9"/>
+<rect x="16" y="22" width="10" height="34" rx="3" fill="#e2dbc9"/>
+<rect x="38" y="20" width="10" height="36" rx="3" fill="#efe9dc"/>
+<rect x="-44" y="48" width="10" height="8" rx="2" fill="#2b2b2b"/>
+<rect x="-20" y="48" width="10" height="8" rx="2" fill="#2b2b2b"/>
+<rect x="16" y="48" width="10" height="8" rx="2" fill="#2b2b2b"/>
+<rect x="38" y="48" width="10" height="8" rx="2" fill="#2b2b2b"/>
+<path d="M 54 -12 q 12 4 10 26" fill="none" stroke="#e8e0d0" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="54" ry="30" fill="#faf5ea" stroke="#d8d0bc" stroke-width="1"/>
+<ellipse cx="-22" cy="-10" rx="13" ry="9" fill="#2b2b2b"/>
+<ellipse cx="14" cy="8" rx="15" ry="10" fill="#2b2b2b"/>
+<ellipse cx="32" cy="-14" rx="9" ry="7" fill="#2b2b2b"/>
+<ellipse cx="28" cy="30" rx="11" ry="7" fill="#f4a7b9"/>
+<path d="M -52 -14 q -14 -6 -20 -14" fill="none" stroke="#faf5ea" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="-70" cy="-30" rx="16" ry="14" fill="#faf5ea" stroke="#d8d0bc" stroke-width="1"/>
+<polygon points="-84,-42 -88,-52 -80,-45" fill="#e8dcc0"/>
+<polygon points="-60,-44 -56,-54 -53,-43" fill="#e8dcc0"/>
+<ellipse cx="-86" cy="-24" rx="10" ry="7" fill="#f4a7b9"/>
+<circle cx="-89" cy="-25" r="1.7" fill="#b0506d"/>
+<circle cx="-83" cy="-24" r="1.7" fill="#b0506d"/>
+<circle cx="-74" cy="-34" r="2.6" fill="#fff"/>
+<circle cx="-74" cy="-34" r="1.3" fill="#111"/>
+<circle cx="-63" cy="-34" r="2.6" fill="#fff"/>
+<circle cx="-63" cy="-34" r="1.3" fill="#111"/>
+<ellipse cx="-86" cy="-40" rx="7" ry="4" fill="#e2dbc9" transform="rotate(-35 -86 -40)"/>
+</g>
+</g>
+
+<!-- HORSE -->
+<g transform="translate(785,477)">
+<g class="a4">
+<rect x="-42" y="18" width="9" height="45" rx="3" fill="#7a4c22"/>
+<rect x="-24" y="20" width="9" height="43" rx="3" fill="#6b421e"/>
+<rect x="22" y="20" width="9" height="43" rx="3" fill="#6b421e"/>
+<rect x="40" y="18" width="9" height="45" rx="3" fill="#7a4c22"/>
+<rect x="-42" y="55" width="9" height="8" rx="2" fill="#3a2a14"/>
+<rect x="-24" y="55" width="9" height="8" rx="2" fill="#3a2a14"/>
+<rect x="22" y="55" width="9" height="8" rx="2" fill="#3a2a14"/>
+<rect x="40" y="55" width="9" height="8" rx="2" fill="#3a2a14"/>
+<path d="M 54 -10 q 14 6 12 30 q -1 12 -8 16 q 2 -14 -4 -24 q -4 -8 -8 -12 z" fill="#4a3115"/>
+<ellipse cx="0" cy="0" rx="52" ry="25" fill="#8b5a2b" stroke="#6e4520" stroke-width="1"/>
+<path d="M -38 -8 L -56 -56 L -38 -60 L -20 -16 Z" fill="#8b5a2b"/>
+<ellipse cx="-52" cy="-64" rx="16" ry="10" fill="#8b5a2b" stroke="#6e4520" stroke-width="1" transform="rotate(-20 -52 -64)"/>
+<ellipse cx="-64" cy="-58" rx="7" ry="5" fill="#6e4520" transform="rotate(-20 -64 -58)"/>
+<circle cx="-67" cy="-60" r="1.5" fill="#2a1a08"/>
+<polygon points="-46,-76 -49,-88 -41,-78" fill="#7a4c22"/>
+<polygon points="-38,-78 -37,-90 -31,-79" fill="#7a4c22"/>
+<circle cx="-46" cy="-68" r="2.6" fill="#fff"/>
+<circle cx="-46" cy="-68" r="1.3" fill="#111"/>
+<path d="M -50 -74 q 8 -6 14 -2 q 6 8 8 22 q 4 10 4 18 l -6 -2 q 0 -10 -4 -18 q -4 -12 -10 -14 z" fill="#4a3115"/>
+</g>
+</g>
+</svg>
+</body>
+</html>

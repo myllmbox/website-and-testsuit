@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Underwater Scene</title>
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:#06283d}
+svg{display:block;width:100vw;height:100vh}
+.sway{animation:sway 4s ease-in-out infinite alternate;transform-origin:bottom center}
+.sway2{animation:sway 5s ease-in-out infinite alternate-reverse;transform-origin:bottom center}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#6ec6ff"/>
+<stop offset="0.5" stop-color="#2a7fbf"/>
+<stop offset="1" stop-color="#0a3a5c"/>
+</linearGradient>
+<radialGradient id="bub" cx="0.35" cy="0.35" r="0.8">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+<stop offset="0.6" stop-color="#bfe9ff" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#8fd3ff" stop-opacity="0.15"/>
+</radialGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e8d29a"/>
+<stop offset="1" stop-color="#b08d57"/>
+</linearGradient>
+</defs>
+
+<rect width="1000" height="700" fill="url(#water)"/>
+
+<!-- seafloor -->
+<path d="M0,620 Q120,595 250,615 T500,610 T750,618 T1000,605 L1000,700 L0,700 Z" fill="url(#sand)"/>
+<ellipse cx="180" cy="660" rx="45" ry="14" fill="#9c7a45" opacity="0.6"/>
+<ellipse cx="620" cy="672" rx="60" ry="16" fill="#8a6a3b" opacity="0.5"/>
+<ellipse cx="880" cy="650" rx="35" ry="12" fill="#a8854f" opacity="0.6"/>
+<circle cx="330" cy="640" r="10" fill="#7d6034"/>
+<circle cx="355" cy="648" r="7" fill="#8f7040"/>
+<circle cx="700" cy="638" r="9" fill="#7d6034"/>
+
+<!-- seaweed -->
+<g class="sway" style="transform-box:fill-box">
+<path d="M140,630 C120,590 165,560 140,520 C118,485 160,455 145,420" fill="none" stroke="#2e8b45" stroke-width="12" stroke-linecap="round"/>
+<path d="M140,630 C160,595 125,565 150,530 C170,500 140,475 155,445" fill="none" stroke="#3cb371" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g class="sway2" style="transform-box:fill-box">
+<path d="M540,625 C525,585 560,555 538,515 C520,480 555,450 542,415 C530,385 552,360 545,340" fill="none" stroke="#1f7a3d" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g class="sway" style="transform-box:fill-box">
+<ellipse cx="820" cy="615" rx="14" ry="26" fill="#2e8b45"/>
+<ellipse cx="835" cy="585" rx="12" ry="24" fill="#3cb371"/>
+<ellipse cx="822" cy="555" rx="10" ry="22" fill="#2e8b45"/>
+<ellipse cx="832" cy="528" rx="8" ry="20" fill="#3cb371"/>
+</g>
+
+<!-- bubbles group (JS populated) -->
+<g id="bubbles"></g>
+
+<!-- BIG round orange fish -->
+<g id="fish1">
+<path d="M-70,0 L-115,-32 L-115,32 Z" fill="#d9541e"/>
+<ellipse cx="0" cy="0" rx="80" ry="52" fill="#ff7f2a"/>
+<path d="M-30,-46 Q0,-85 35,-48 Q10,-55 -30,-46 Z" fill="#d9541e"/>
+<path d="M-5,40 Q15,68 40,45 Q20,48 -5,40 Z" fill="#d9541e"/>
+<path d="M-15,-40 Q-40,0 -15,40" fill="none" stroke="#e56a1f" stroke-width="4" opacity="0.7"/>
+<circle cx="42" cy="-12" r="12" fill="#ffffff"/>
+<circle cx="45" cy="-12" r="6" fill="#111111"/>
+<path d="M70,12 Q60,22 48,16" fill="none" stroke="#8a3208" stroke-width="4" stroke-linecap="round"/>
+</g>
+
+<!-- SMALL slender blue fish -->
+<g id="fish2">
+<path d="M-45,0 L-75,-16 L-75,16 Z" fill="#0f6f8f"/>
+<ellipse cx="0" cy="0" rx="48" ry="16" fill="#35c4e8"/>
+<path d="M-12,-13 Q5,-34 25,-14 Q8,-18 -12,-13 Z" fill="#0f6f8f"/>
+<path d="M0,13 Q10,26 22,14 Q12,16 0,13 Z" fill="#0f6f8f"/>
+<line x1="-20" y1="-6" x2="-20" y2="6" stroke="#1d9ab8" stroke-width="3"/>
+<line x1="-8" y1="-8" x2="-8" y2="8" stroke="#1d9ab8" stroke-width="3"/>
+<circle cx="28" cy="-4" r="6" fill="#ffffff"/>
+<circle cx="30" cy="-4" r="3" fill="#111111"/>
+<path d="M44,4 Q38,9 31,6" fill="none" stroke="#075268" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</svg>
+
+<script>
+(function(){
+var svg=document.getElementById('scene');
+var NS='http://www.w3.org/2000/svg';
+var W=1000,H=700,FLOOR=640,TOP=-30;
+
+// Bubbles
+var bubbles=[];
+function spawn(b,init){
+b.r=3+Math.random()*8;
+b.x=60+Math.random()*880;
+b.y=init?TOP+Math.random()*(FLOOR-TOP):FLOOR-10-Math.random()*40;
+b.v=0.4+(10-b.r)*0.18+Math.random()*0.4; // smaller rise faster
+b.wob=1+Math.random()*2;
+b.ph=Math.random()*6.28;
+b.el.setAttribute('r',b.r);
+b.el.setAttribute('fill','url(#bub)');
+b.hl.setAttribute('r',Math.max(1.5,b.r*0.28));
+}
+var bg=document.getElementById('bubbles');
+for(var i=0;i<8;i++){
+var c=document.createElementNS(NS,'circle');
+var h=document.createElementNS(NS,'circle');
+h.setAttribute('fill','#ffffff');h.setAttribute('opacity','0.7');
+bg.appendChild(c);bg.appendChild(h);
+var b={el:c,hl:h};spawn(b,true);bubbles.push(b);
+}
+
+// Fish state
+var f1=document.getElementById('fish1');
+var f2=document.getElementById('fish2');
+var x1=200,y1=230,v1=1.4;
+var x2=-60,y2=470,v2=3.2;
+var t=0;
+
+function step(){
+t+=0.016;
+x1+=v1;
+if(x1>W+130)x1=-160;
+var yb1=y1+Math.sin(t*1.3)*8;
+f1.setAttribute('transform','translate('+x1+','+yb1+')');
+
+x2+=v2;
+if(x2>W+90)x2=-100;
+var yb2=y2+Math.sin(t*2+2)*12;
+f2.setAttribute('transform','translate('+x2+','+yb2+')');
+
+for(var i=0;i<bubbles.length;i++){
+var b=bubbles[i];
+b.y-=b.v;
+var bx=b.x+Math.sin(t*b.wob+b.ph)*8;
+b.el.setAttribute('cx',bx);b.el.setAttribute('cy',b.y);
+b.hl.setAttribute('cx',bx-b.r*0.3);b.hl.setAttribute('cy',b.y-b.r*0.35);
+if(b.y-b.r<TOP)spawn(b,false);
+}
+requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

@@ -1,8 +1,432 @@
 {
- "title": "Qwen3.8-Flash-Next, GLM-5.3-Flash and DeepSeek-V4.1-Flash on DGX Spark",
- "date": "2026-10-28",
+ "title": "Qwen4-35B-A3B, Qwen3.8-Flash-Next, GLM-5.3-Flash and DeepSeek-V4.1-Flash on DGX Spark",
+ "date": "2026-12-05",
  "box": "one DGX Spark (GB10, 128 GB unified memory) · (TP=2) = two Sparks",
  "models": [
+  {
+   "id": "mbx-v1-qwen4",
+   "name": "My LLM Box v1 (TP=1)",
+   "model": "Qwen4-35B-A3B NVFP4",
+   "hf": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4",
+   "stack": "vLLM main · DFlash 2–7",
+   "image": "myllmbox/qwen4-35b-a3b-vllm:v1",
+   "link": "https://github.com/myllmbox/qwen4-35b-a3b-recipe",
+   "spec": {
+    "max_context": 300000,
+    "kv_pool": 5589473,
+    "kv_dtype": "nvfp4",
+    "kv_shared": true,
+    "seats": 16,
+    "notes": {
+     "model": "one DGX Spark: RadixArk's NVFP4 weights as shipped + the DFlash2 drafter",
+     "kv_pool": "NVFP4 KV, shared by all running requests"
+    }
+   },
+   "gauntlet": {
+    "thinking_tps": 70.1,
+    "code_tps": 93.6,
+    "peak_tps": 148.9,
+    "avg_tps": 83.9,
+    "runs": 12,
+    "avg_thinking_tokens": 2494,
+    "avg_code_tokens": 3725
+   },
+   "quality": {
+    "pasture": [
+     {
+      "verdict": "clean",
+      "tokens": {
+       "thinking": 5462,
+       "code": 3983
+      }
+     },
+     {
+      "verdict": "clean",
+      "tokens": {
+       "thinking": 5435,
+       "code": 5018
+      }
+     },
+     {
+      "verdict": "clean",
+      "tokens": {
+       "thinking": 3718,
+       "code": 4959
+      }
+     },
+     {
+      "verdict": "clean",
+      "tokens": {
+       "thinking": 4706,
+       "code": 4802
+      }
+     },
+     {
+      "verdict": "clean",
+      "tokens": {
+       "thinking": 2182,
+       "code": 4663
+      }
+     },
+     {
+      "verdict": "anomaly",
+      "tokens": {
+       "thinking": 5425,
+       "code": 4860
+      },
+      "note": "composition error"
+     }
+    ],
+    "fish": [
+     {
+      "verdict": "anomaly",
+      "tokens": {
+       "thinking": 819,
+       "code": 2549
+      },
+      "note": "face drawn on the tail end"
+     },
+     {
+      "verdict": "anomaly",
+      "tokens": {
+       "thinking": 1104,
+       "code": 2369
+      },
+      "note": "both fish swim the same direction"
+     },
+     {
+      "verdict": "anomaly",
+      "tokens": {
+       "thinking": 116,
+       "code": 2558
+      },
+      "note": "both fish swim the same direction"
+     },
+     {
+      "verdict": "clean",
+      "tokens": {
+       "thinking": 108,
+       "code": 3098
+      }
+     },
+     {
+      "verdict": "anomaly",
+      "tokens": {
+       "thinking": 827,
+       "code": 2223
+      },
+      "note": "both fish swim the same direction"
+     },
+     {
+      "verdict": "clean",
+      "tokens": {
+       "thinking": 23,
+       "code": 3621
+      }
+     }
+    ]
+   },
+   "speed": {
+    "1": {
+     "code": {
+      "status": "measured",
+      "tps": 134.8,
+      "runs": [
+       134.3,
+       133.1,
+       137.0
+      ],
+      "peak": 158.9
+     },
+     "mixed": {
+      "status": "measured",
+      "tps": 107.1,
+      "runs": [
+       103.4,
+       109.4,
+       108.5
+      ],
+      "peak": 122.1
+     },
+     "prose": {
+      "status": "measured",
+      "tps": 55.7,
+      "runs": [
+       56.2,
+       55.4,
+       55.6
+      ],
+      "peak": 59.4
+     },
+     "structured": {
+      "status": "measured",
+      "tps": 97.8,
+      "runs": [
+       103.0,
+       97.4,
+       92.9
+      ],
+      "peak": 120.8
+     }
+    },
+    "2": {
+     "code": {
+      "status": "measured",
+      "tps": 206.8,
+      "runs": [
+       202.6,
+       204.9,
+       212.8
+      ],
+      "peak": 248.0
+     },
+     "mixed": {
+      "status": "measured",
+      "tps": 177.2,
+      "runs": [
+       177.0,
+       175.4,
+       179.2
+      ],
+      "peak": 209.5
+     },
+     "prose": {
+      "status": "measured",
+      "tps": 95.4,
+      "runs": [
+       94.0,
+       95.7,
+       96.5
+      ],
+      "peak": 105.6
+     },
+     "structured": {
+      "status": "measured",
+      "tps": 154.0,
+      "runs": [
+       152.0,
+       157.9,
+       152.1
+      ],
+      "peak": 177.5
+     }
+    },
+    "4": {
+     "code": {
+      "status": "measured",
+      "tps": 311.5,
+      "runs": [
+       310.2,
+       313.4,
+       311.0
+      ],
+      "peak": 359.1
+     },
+     "mixed": {
+      "status": "measured",
+      "tps": 269.8,
+      "runs": [
+       270.4,
+       266.2,
+       272.8
+      ],
+      "peak": 307.7
+     },
+     "prose": {
+      "status": "measured",
+      "tps": 156.9,
+      "runs": [
+       156.2,
+       157.2,
+       157.4
+      ],
+      "peak": 171.4
+     },
+     "structured": {
+      "status": "measured",
+      "tps": 246.5,
+      "runs": [
+       254.0,
+       242.8,
+       242.7
+      ],
+      "peak": 289.0
+     }
+    },
+    "6": {
+     "code": {
+      "status": "measured",
+      "tps": 387.7,
+      "runs": [
+       388.2,
+       388.9,
+       386.1
+      ],
+      "peak": 441.8
+     },
+     "mixed": {
+      "status": "measured",
+      "tps": 337.1,
+      "runs": [
+       343.3,
+       326.0,
+       342.1
+      ],
+      "peak": 380.8
+     },
+     "prose": {
+      "status": "measured",
+      "tps": 203.5,
+      "runs": [
+       201.3,
+       206.1,
+       203.1
+      ],
+      "peak": 220.0
+     },
+     "structured": {
+      "status": "measured",
+      "tps": 312.8,
+      "runs": [
+       315.0,
+       310.9,
+       312.5
+      ],
+      "peak": 357.2
+     }
+    },
+    "8": {
+     "code": {
+      "status": "measured",
+      "tps": 439.9,
+      "runs": [
+       439.1,
+       437.7,
+       442.9
+      ],
+      "peak": 499.1
+     },
+     "mixed": {
+      "status": "measured",
+      "tps": 399.5,
+      "runs": [
+       401.7,
+       394.9,
+       401.8
+      ],
+      "peak": 439.4
+     },
+     "prose": {
+      "status": "measured",
+      "tps": 249.4,
+      "runs": [
+       247.1,
+       250.2,
+       251.0
+      ],
+      "peak": 259.8
+     },
+     "structured": {
+      "status": "measured",
+      "tps": 370.2,
+      "runs": [
+       368.2,
+       368.2,
+       374.2
+      ],
+      "peak": 422.0
+     }
+    },
+    "12": {
+     "code": {
+      "status": "measured",
+      "tps": 562.4,
+      "runs": [
+       559.5,
+       568.3,
+       559.3
+      ],
+      "peak": 628.4
+     },
+     "mixed": {
+      "status": "measured",
+      "tps": 508.7,
+      "runs": [
+       504.0,
+       505.5,
+       516.5
+      ],
+      "peak": 556.8
+     },
+     "prose": {
+      "status": "measured",
+      "tps": 312.8,
+      "runs": [
+       312.3,
+       315.3,
+       310.7
+      ],
+      "peak": 327.0
+     },
+     "structured": {
+      "status": "measured",
+      "tps": 479.2,
+      "runs": [
+       483.7,
+       475.9,
+       478.0
+      ],
+      "peak": 529.8
+     }
+    },
+    "16": {
+     "code": {
+      "status": "measured",
+      "tps": 661.5,
+      "runs": [
+       662.8,
+       668.7,
+       652.9
+      ],
+      "peak": 740.2
+     },
+     "mixed": {
+      "status": "measured",
+      "tps": 600.2,
+      "runs": [
+       597.7,
+       604.7,
+       598.2
+      ],
+      "peak": 657.8
+     },
+     "prose": {
+      "status": "measured",
+      "tps": 375.3,
+      "runs": [
+       374.3,
+       375.1,
+       376.3
+      ],
+      "peak": 392.0
+     },
+     "structured": {
+      "status": "measured",
+      "tps": 561.7,
+      "runs": [
+       564.6,
+       566.8,
+       553.8
+      ],
+      "peak": 647.1
+     }
+    }
+   },
+   "logo": "assets/logos/myllmbox.png",
+   "measured_by": {
+    "name": "My LLM Box"
+   }
+  },
   {
    "id": "mbx-v54-az",
    "name": "My LLM Box v5.4 (TP=1) · AZ",
