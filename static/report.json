@@ -10,7 +10,7 @@
    "hf": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4",
    "stack": "vLLM main · DFlash 2–7",
    "image": "myllmbox/qwen4-35b-a3b-vllm:v1",
-   "link": "https://github.com/myllmbox/qwen4-35b-a3b-recipe",
+   "link": "https://github.com/myllmbox/qwen4-35B-A3B-recipe",
    "spec": {
     "max_context": 300000,
     "kv_pool": 5589473,
