@@ -17,6 +17,9 @@ static/                 the deployed site: plain files, no build step
   assets/logos/         creator avatars (256 px), referenced by an entry's "logo"
 bench/
   test.py               the measuring engine: holds c streams, samples /metrics every 10 s, writes one json per run
+  world.py              visual-world agent harness: OpenAI tool loop (read/write/edit/preview/finish) or serve-only preview workspace
+  preview.mjs           zero-dep Chromium CDP preview: screenshots, console/page errors, external requests, DOM summary
+  prompts/world-text.txt  the interactive 3D voxel-world task (The Ember Isles)
   drift.py              loop detector test.py runs on every stream (flags degenerate output in the json)
   gauntlet.py           6 pastures + 6 fish via test.py (c=1, thinking on)
   site.py               the throughput matrix via test.py (thinking off)

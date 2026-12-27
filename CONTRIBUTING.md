@@ -81,3 +81,20 @@ something is off, the run is redone.
 `test.py` also reads TensorFold's `/metrics` and `/health` counters. A server with no token counters at all can be measured
 on the client with `--tokenizer <tokenizer.json>` passed to `test.py` (re-tokenized stream; no acceptance numbers). Open an
 issue first if your engine needs anything else, so every entry stays measured the same way.
+
+## Visual worlds (agent harness)
+
+The visual-world task lives in [`bench/prompts/world-text.txt`](bench/prompts/world-text.txt) and is run by
+[`bench/world.py`](bench/world.py). It works in two ways:
+
+- **Autonomous model agent:** `./bench/world.py --model <served-model> --url http://127.0.0.1:8000 --out <dir> --token <key>`.
+  The model iterates with browser tools (`write_file`/`edit_file`/`preview`/`finish`); `preview` returns screenshots and
+  console/page errors, and `finish` is validated with a final preview. Output: `index.html`, `shots/`, `transcript.json`,
+  `result.json`.
+- **Coding-agent workspace:** `./bench/world.py --serve-only --out <dir>` starts a live preview server; use
+  `node bench/preview.mjs --url http://127.0.0.1:8734/index.html --out <dir>/shots/manual` to capture a screenshot and
+  the browser error/DOM report while you edit `index.html`.
+
+Requirements: Node 22+ for `preview.mjs` (built-in WebSocket/fetch) and a Chromium binary (`CHROME_BIN`, Playwright's
+`~/.cache/ms-playwright`, or system Chrome/Chromium). The prompt requires a single self-contained HTML file with no
+external assets, libraries or network requests.

@@ -1,0 +1,41 @@
+Build an original interactive real-time 3D voxel world called “The Ember Isles” as a single self-contained HTML file
+(HTML + inline CSS + inline JavaScript, no external assets, no CDN imports, no fetch/network calls).
+
+The world: an archipelago of floating voxel islands above a luminous sea of clouds at golden hour. The central island
+holds a terraced voxel observatory / lantern keep with a warm glowing ember beacon at its top; smaller islands drift
+nearby, connected by a voxel bridge. Add blossom trees, stone paths, glowing lanterns, a waterfall falling off the
+island into the cloud sea, a small pond, drifting clouds, birds and fireflies.
+
+VISUAL REQUIREMENTS
+- Real 3D voxel look: the world is built from cube blocks (terrain, trees, buildings, clouds) with clear volume,
+  layered islands showing thick rock undersides and floating rock fragments.
+- A strong, coherent palette (deep twilight blues/teals, warm amber lantern light, blossom pink/coral accents, soft
+  cream cloud sea) and clear lighting (sun/moon directional light, fill/ambient, fog or aerial haze, readable shadows
+  or depth shading). No flat, untextured placeholders.
+- Good composition from the opening camera: the central keep is readable, the islands have depth and negative space,
+  the sky and cloud sea frame the scene, and nothing important is clipped off-screen at 1280×720 or 390×844.
+- Rich life and motion: drifting voxel clouds, flowing waterfall, shimmering water, pulsing ember beacon, swaying
+  blossom petals, circling birds, glowing fireflies, subtle breathing of lantern light.
+- The UI is part of the visual design: the title “The Ember Isles” and a compact, polished control HUD (not a giant
+  wall of text). Use your own layout; keep it legible and elegant.
+
+INTERACTION
+- Mouse drag orbits the camera; mouse wheel / pinch zooms (clamped). Touch drag works too.
+- Buttons: “Auto tour” / “Free roam” (a slow cinematic camera orbit, paused while dragging), “Dusk / Daylight”
+  (animated transition between warm golden hour and cool luminous dusk with stars and brighter embers), and
+  “Hide UI / Show UI”.
+- A “Restart” / reset-view control returns the camera to the opening hero composition.
+- Keyboard shortcuts for all of the above (at least 1/2/3 or letters; show them in tooltips or small hints).
+- Clicking a glowing lantern or crystal (raycast or screen-space hit test) should produce a visible reaction
+  (e.g. burst of embers / pulse / toast) — keep it simple, robust and obviously interactive.
+- Smooth animation at ~30+ fps on an integrated GPU; avoid runaway geometry, huge textures, or heavy per-frame allocation.
+
+HARD CONSTRAINTS
+- One file (`index.html`), runs offline by double-click / local static server in current Chrome or Firefox.
+- No external libraries, models, textures, fonts, images, CDNs, or network requests. Everything procedural.
+- No console errors, no unhandled page errors, no blank canvas, no stuck loading screen.
+- The page must fill the viewport and not show unintended scrollbars.
+- Originality: create your own geometry, names and code; do not copy another demo or its assets.
+
+Use the browser preview tool to inspect screenshots of the rendered page, fix console errors / visual defects, and
+keep iterating until you are happy with the world. Call finish when it is complete.

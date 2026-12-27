@@ -24,6 +24,32 @@ python3 -m http.server 8400 -d static     # → http://localhost:8400
 
 `?a=<id>&b=<id>` picks the two entries (ids are in `static/report.json`).
 
+
+## Visual worlds — agent harness
+
+`bench/world.py` runs the interactive visual task in [`bench/prompts/world-text.txt`](bench/prompts/world-text.txt)
+as an agent loop, or opens a preview workspace for a coding agent / human:
+
+```bash
+# autonomous agent (OpenAI-compatible endpoint; vision-capable model recommended)
+./bench/world.py --model hy4.1-flash --url http://127.0.0.1:8000 \
+    --out bench/results/world/20261227-hy41-world
+
+# workspace + live preview server only (no model loop)
+./bench/world.py --serve-only --out /tmp/world
+node bench/preview.mjs --url http://127.0.0.1:8734/index.html --out /tmp/world/shots/manual
+```
+
+The agent works on `index.html` with `read_file`, `write_file`, `edit_file`, `list_files`, `preview` and `finish`.
+`preview` renders the page in headless Chromium, captures console/page errors, failed and external network requests,
+a DOM summary and screenshots; screenshots are sent back to vision-capable models so the agent can see what it made,
+fix it, and keep iterating until it calls `finish`. `finish` runs a final preview and rejects the stop while there
+are errors or no visual element (unless `force=true`). Every run leaves `index.html`, `shots/step-NN/`,
+`transcript.json`, and `result.json` in its output folder.
+
+`bench/preview.mjs` has no npm dependencies: Node 22+ (built-in WebSocket/fetch) and a Chromium binary
+(`CHROME_BIN`, a Playwright cache under `~/.cache/ms-playwright`, or system `chromium`/`google-chrome`).
+
 ## The tests in one paragraph
 
 **Gauntlet**: two one-shot prompts ([pasture](bench/prompts/pasture-text.txt), [fish](bench/prompts/fish-text.txt)) ask
