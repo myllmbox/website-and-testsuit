@@ -1,3 +1,7 @@
+> **Project memories:** durable cross-repo myllmbox notes (host rules, model releases, harness decisions) live
+> in the main private runner repo's `memories/` folder — `../spark-vllm-docker/memories/`. Read
+> `memories/README.md` + `MEMORY.md` there before larger changes; keep internal notes out of this public repo.
+
 # AGENTS.md — how this repo works
 
 For anyone (person or coding agent) changing the site, adding an entry, or reviewing a contribution. User-facing steps are
